@@ -1,0 +1,38 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: тест1
+      id: '1'
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: тест1
+        setup-command: g++ main.cpp -o main
+        command: "./main"
+        input: ''
+        expected-output: |-
+          10
+          12
+          14
+          16
+          18
+          20
+        comparison-method: exact
+        timeout: 5
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        1_RESULTS: "${{steps.1.outputs.result}}"
+      with:
+        runners: '1'
